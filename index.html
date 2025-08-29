@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Podcast Hub – Spotify Style</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>🎙️ Podcast Hub</h1>
+    <p>Your World of Stories, Music & Knowledge</p>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <button class="tab-btn active" onclick="showSection(0)">Home</button>
+    <button class="tab-btn" onclick="showSection(1)">My Stats</button>
+    <button class="tab-btn" onclick="showSection(2)">Lifestyle</button>
+    <button class="tab-btn" onclick="showSection(3)">Languages</button>
+    <button class="tab-btn" onclick="showSection(4)">Subscription</button>
+    <button class="tab-btn" onclick="showSection(5)">Studio</button>
+  </nav>
+
+  <main>
+
+    <!-- HOME -->
+    <section class="active">
+      <div class="hero">
+        <img src="images/bg.jpg" alt="Podcast Banner" class="hero-img">
+        <div class="hero-text">
+          <h2>Welcome to Podcast Hub</h2>
+          <p>Explore. Listen. Create. All in one place.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTENING STATS -->
+    <section>
+      <div class="card">
+        <img src="images/stats.jpg" class="cover" alt="Stats">
+        <h2>📊 My Listening Stats</h2>
+        <input type="number" id="episodes" placeholder="Episodes listened">
+        <input type="number" id="duration" placeholder="Avg Duration (min)">
+        <button onclick="calculateTime()">Show Stats</button>
+        <div id="result1" class="output"></div>
+      </div>
+    </section>
+
+    <!-- LIFESTYLE -->
+    <section>
+      <div class="card">
+        <img src="images/lifestyle.jpg" class="cover" alt="Lifestyle">
+        <h2>🎧 Listening Lifestyle</h2>
+        <input type="number" id="minutes" placeholder="Daily minutes">
+        <button onclick="checkStatus()">Check</button>
+        <div id="result2" class="output"></div>
+      </div>
+    </section>
+
+    <!-- LANGUAGES -->
+    <section>
+      <div class="card">
+        <img src="images/language.jpg" class="cover" alt="Languages">
+        <h2>🌍 Choose Your Language</h2>
+        <select id="language" onchange="showLang()">
+          <option value="">--Select--</option>
+          <option value="English">English</option>
+          <option value="Tamil">Tamil</option>
+          <option value="Hindi">Hindi</option>
+          <option value="Spanish">Spanish</option>
+        </select>
+        <div id="result3" class="output"></div>
+      </div>
+    </section>
+
+    <!-- SUBSCRIPTION -->
+    <section>
+      <div class="card">
+        <img src="images/subscription.jpg" class="cover" alt="Subscription">
+        <h2>💳 Subscription Plans</h2>
+        <select id="plan">
+          <option value="100">Basic (₹100/month)</option>
+          <option value="200">Premium (₹200/month)</option>
+          <option value="300">VIP (₹300/month)</option>
+        </select>
+        <input type="number" id="months" value="1" placeholder="Months">
+        <button onclick="calculateBill()">Get Bill</button>
+        <div id="result4" class="output"></div>
+      </div>
+    </section>
+
+    <!-- STUDIO -->
+    <section>
+      <div class="card">
+        <img src="images/studio.jpg" class="cover" alt="Studio">
+        <h2>🏢 Start Your Podcast Studio</h2>
+        <input type="number" id="loan" placeholder="Loan Amount (₹)">
+        <input type="number" id="rate" placeholder="Interest Rate (%)">
+        <input type="number" id="years" placeholder="Tenure (Years)">
+        <button onclick="calculateEMI()">Calculate EMI</button>
+        <div id="result5" class="output"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Podcast Hub | Inspired by Spotify</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
